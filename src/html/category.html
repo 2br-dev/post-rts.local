@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	@@include('./parts/head.html', {title: "Название категории"})
+</head>
+<body>
+	<div class="full-page">
+		@@include('./parts/location.html')
+		<div class="content-wrapper">
+			<div class="header">
+				<div class="header-top">
+					<div class="ht-left">
+						<a href="./catalog.html" class="bttn"><i class="mdi mdi-chevron-left"></i>Каталог</a>
+						<a href="javascript:void(0);" class="mdi mdi-magnify" id="toggle-search"></a>
+					</div>
+					<div class="ht-right">
+						@@include('./parts/cart-icon.html')
+					</div>
+					<div class="ht-right">
+						<div class="logo"></div>
+					</div>
+					<form class="ht-search" action="/category.html">
+						<div class="input-field"><input type="search" placeholder="Например, лапша Доширак с грибами" class="text-kb" name="q"></div>
+						<div class="buttons">
+							<a href="/category.html" class="bttn-accent touchable" id="do-search">Поиск</a>
+							<a href="javascript:void(0);" class="bttn-cancel" id="close-search">Отмена</a>
+						</div>
+					</form>
+				</div>
+			</div>
+			<div class="content">
+				<h1>Красота и здоровье</h1>
+				<div class="overflow">
+					<div class="header-bottom">
+						<div class="quick-categories-wrapper">
+							<div class="quick-categories overflow">
+								<a href="#!" class="scroll-button" id="scroll-left"><i class="mdi mdi-chevron-left"></i></a>
+								@@loop('./parts/quick-category.html', './data/categories.json')
+								<a href="#!" class="scroll-button" id="scroll-right"><i class="mdi mdi-chevron-right"></i></a>
+							</div>
+						</div>
+					</div>
+					<div class="subcategories">
+						@@loop('./parts/subcat.html', './data/subcategories.json')
+					</div>
+					<div class="text-divider">
+						Вы можете выбрать подкатегорию выше<span class="mdi mdi-arrow-up-bold"></span> или просмотреть весь товар категории ниже <span class="mdi mdi-arrow-down-bold"></span>
+					</div>
+					<div class="products">
+						@@loop('./parts/product-card.html', './data/products.json')
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<a href="javascript:window.location.reload();" class="mdi mdi-refresh reload z-depth-3"></a>
+	<script src="/js/master.js"></script>
+</body>
+</html>

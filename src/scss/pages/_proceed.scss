@@ -1,0 +1,82 @@
+body{
+
+	& #personal-data{
+		width: 100%;
+		margin: auto;
+		margin-top: clamp(10px, 2vw, 40px);
+		overflow-y: auto;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+
+		& .row{
+			display: flex;
+			gap: 20px;
+
+			& .input-field{
+				flex-grow: 1;
+				width: 45%;
+			}
+		}
+
+		& .input-field{
+			margin-bottom: 16px;
+			
+			& input, & .current{
+				font-size: clamp(17px, 2vw, 24px);
+				font-weight: 500;
+			}
+
+			& li{
+				font-size: 20px;
+			}
+		}
+	}
+
+	& .step-1{
+		display: flex;
+		flex-direction: column;
+
+		& .cart-content{
+			flex-grow: 1;
+		}
+	}
+
+	& .step-2{
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	& .rs-checkout_form{
+		
+		& .separator{
+			flex-grow: 1;
+		}
+		
+		& > .mb-5{
+			display: none;
+		}
+		
+		& #personal-data{
+			margin: 0;
+		}
+	}
+
+	& [data-step="1"]{
+
+		& .step-2{
+			display: none;
+		}
+	}
+
+	& [data-step="2"]{
+
+		border: 1px solid red;
+
+		& .step-1{
+			display: none;
+		}
+	}
+}

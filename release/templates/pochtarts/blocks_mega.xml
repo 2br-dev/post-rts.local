@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<structure grid_system="none">
+  <page route_id="default" context="theme" template="%THEME%/wrapper.tpl" inherit="1"/>
+  <page route_id="main.index" context="theme" template="%THEME%/index.tpl" inherit="1"/>
+  <hooks>
+    <hook name="catalog-product:images"><![CDATA[testbuy]]></hook>
+    <hook name="catalog-product:images"><![CDATA[test]]></hook>
+    <hook name="catalog-product:rating"><![CDATA[custom]]></hook>
+    <hook name="catalog-product:rating"><![CDATA[demo]]></hook>
+  </hooks>
+  <templateModules>
+    <block template_block_id="3475233767" module_controller="banners\controller\block\bannerzone" public="1" sortn="0">
+      <generate_by_template><![CDATA[YjoxOw==]]></generate_by_template>
+      <name><![CDATA[czo0MToiQmFubmVycy1Db250cm9sbGVyLUJsb2NrLUJhbm5lclpvbmUtaW5kZXgiOw==]]></name>
+      <zone><![CDATA[czoxOiI3Ijs=]]></zone>
+      <indexTemplate><![CDATA[czozNDoiYmxvY2tzL2Jhbm5lcnpvbmUvem9uZV9jYXRhbG9nLnRwbCI7]]></indexTemplate>
+      <rotate><![CDATA[aToxOw==]]></rotate>
+      <num><![CDATA[aToxOw==]]></num>
+      <tplpath><![CDATA[czoxMTI6IkQ6XGRlbndlcjUzXGhvbWVcdGVzdDIyLmxvY2FsXHd3d1x0ZW1wbGF0ZXNcYW1hemluZ1xtb2R1bGV2aWV3XGNhdGFsb2dcYmxvY2tzXGNhdGVnb3J5XGNhdGVnb3J5X3N1Yl92YXJpYW50Mi50cGwiOw==]]></tplpath>
+      <cache_html_lifetime><![CDATA[aTozMDA7]]></cache_html_lifetime>
+    </block>
+    <block template_block_id="3436854707" module_controller="designer\controller\block\designer" public="1" sortn="1">
+      <generate_by_template><![CDATA[YjoxOw==]]></generate_by_template>
+      <name><![CDATA[czo0MDoiRGVzaWduZXItQ29udHJvbGxlci1CbG9jay1EZXNpZ25lci1pbmRleCI7]]></name>
+      <num><![CDATA[aToxOw==]]></num>
+      <tplpath><![CDATA[czo5OToiRDpcZGVud2VyNTNcaG9tZVx0ZXN0MjIubG9jYWxcd3d3XHRlbXBsYXRlc1xhbWF6aW5nXG1vZHVsZXZpZXdcY2F0YWxvZ1xibG9ja3NcY2F0ZWdvcnlcY2F0ZWdvcnkudHBsIjs=]]></tplpath>
+      <settings><![CDATA[YToxOntzOjM6InJvdyI7YTo5OntzOjI6ImlkIjtzOjEyOiJDYXFwNkRyc2pVbVgiO3M6NDoidHlwZSI7czozOiJyb3ciO3M6MTY6ImFkZGl0aW9uYWxfY2xhc3MiO3M6MDoiIjtzOjU6ImF0dHJzIjtOO3M6NDoibmFtZSI7czoxMjoi0JHQu9C+0Loge259IjtzOjIwOiJiYWNrZ3JvdW5kX2Z1bGx3aWR0aCI7YjowO3M6MzoiY3NzIjtOO3M6NjoiaGlkZGVuIjthOjE6e3M6MjoieHMiO2I6MDt9czo2OiJjaGlsZHMiO2E6MDp7fX19]]></settings>
+    </block>
+  </templateModules>
+</structure>

@@ -1,0 +1,1 @@
+<input type="search" value="{$value}" class="text-kb" name="q">

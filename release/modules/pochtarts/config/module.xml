@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <defaultValues>
+        <name multilanguage="true">2Br для pochta-rts</name>
+        <description multilanguage="true">Адаптирует интернет магазин для отображения на сенсорных экранах платежных терминалов</description>
+        <version>4.0.0</version>
+        <author>2Br</author>
+    </defaultValues>
+</config>

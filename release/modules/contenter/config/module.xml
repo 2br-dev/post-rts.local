@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <defaultValues>
+        <name multilanguage="true">Контентер</name>
+        <description multilanguage="true">Расширение функционала CMS</description>
+        <version>4.0.0</version>
+        <author>2BR</author>
+    </defaultValues>
+</config>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	@@include('./parts/head.html', {title: "Поиск по ФИО получателя"})
+</head>
+<body>
+	@@include('./parts/location.html')
+	<div class="content-wrapper">
+		<div class="logo"></div>
+		<h1>Поиск заказа</h1>
+		<form action="" id="search-by-name">
+			<div class="input-field">
+				<label for="">Фамилия, имя, отчество</label>
+				<input type="text" placeholder="Пожалуйста, укажите ФИО получателя" class="text-kb">
+			</div>
+			<div class="input-field">
+				<label for="">Дата рождения</label>
+				<input type="text" placeholder="Выберите дату" class="air-picker">
+			</div>
+			<div class="helpers-wrapper">
+				<a href="./search-criteria.html" class="bttn-outline touchable">Назад</a>
+				<a href="./search-results-name.html" class="bttn-accent touchable">Поиск</a>
+			</div>
+		</form>
+	</div>
+	<a href="javascript:window.location.reload();" class="mdi mdi-refresh reload z-depth-3"></a>
+	<script src="/js/master.js"></script>
+</body>
+</html>

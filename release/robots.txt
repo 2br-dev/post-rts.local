@@ -1,0 +1,3 @@
+User-agent: *
+Host: pochta-rts.ru
+Sitemap: https:///?site_id=1&controller=sitemap-front-sitemap
