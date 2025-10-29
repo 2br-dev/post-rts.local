@@ -3,6 +3,9 @@
 namespace pochtarts\Config;
 
 use Affiliate\Model\AffiliateApi;
+use Catalog\Model\Orm\Offer;
+use Catalog\Model\Orm\Xcost;
+use Catalog\Model\Orm\Xstock;
 use Exchange\Model\Importers\Catalog;
 use Pochtarts\Model\AffiliateFilter;
 use Catalog\Model\StockManager;
@@ -15,6 +18,7 @@ use RS\Orm\Type\Date;
 use RS\Orm\Type\VariableList;
 use RS\Router\Route as RouterRoute,
     \RS\Html\Table\Type as TableType;
+use \Catalog\Model\Orm\Product;
 
 /**
  * Класс содержит обработчики событий, на которые подписан модуль
@@ -122,6 +126,22 @@ class Handlers extends HandlerAbstract
      */
     private static function addBags($cart)
     {
+
+        // Получаем настройки модуля
+        $config = \RS\Config\Loader::byModule('pochtarts');
+        $addBagsParam = (bool)$config['add_bags'];
+
+        // Берём первый указанный пакет
+        $bagId = (int)$config['extra_bags']['product'][0];
+
+        // Если автоматически добавлять пакеты не нужно, выходим
+        if(!$addBagsParam) return;
+
+        // Проверям наличие продукта на складе
+        $affiliate = AffiliateApi::getCurrentAffiliate();
+        $affiliateId = (int)$affiliate->id;
+        $costId = (int)$affiliate->cost_id;
+
         /**
          * @var \Shop\Model\Cart $cart
          */
@@ -131,13 +151,57 @@ class Handlers extends HandlerAbstract
         // Минимальное количество пакетов
         $bagsMinCount = Ceil($weight / 1000 / 5);
 
+		/**
+		 * @var \RS\Db\Result $warehouseRequest
+		 */
+		$warehouseRequest = \RS\Orm\Request::make()
+		->from('vkiq_warehouses_x_affiliates')
+		->select('warehouse_id')
+		->where(['affiliate_id' => $affiliateId])
+		->exec();
+
+		$rows = [];
+		while($row = $warehouseRequest->fetchRow()){
+			$rows[] = $row['warehouse_id'];
+		}
+
+        $warehousesIds = implode(",", $rows);
+        $product = new Product();
+        $cost = new Xcost();
+        $offer = new Offer();
+        $stock = new Xstock();
+
+		$where = "
+            (((p._link_to_affiliate = 'a:0:{}' or p._link_to_affiliate not like '%s:2:\"$affiliateId\"%') 
+			AND offer.pricedata not like '$costId:\"original_value\";s:3:\"0\"' 
+			AND (price.cost_id = '$costId') 
+			AND price.cost_val > 0 
+			AND stock.warehouse_id in ($warehousesIds) 
+			AND stock.stock >= $bagsMinCount)  or p.is_preorder = 1) AND p.id = '$bagId'
+            ";
+            
+        /**
+		 * @var \RS\Orm\Request $request
+		 */
+        $request = \RS\Orm\Request::make()
+        ->select('stock.stock')
+        ->from($product, 'p')
+		->join($cost, 'price.product_id = p.id', 'price')
+		->join($offer, 'p.id = offer.product_id', 'offer')
+		->join($stock, 'p.id = stock.product_id', 'stock')
+        ->where($where);
+
+        // Если не нашлось пакетов, выходим
+        /**
+         * @var \RS\Db\Result $value
+         */
+        $result = $request->exec();
+        if($result->rowCount() == null) return;
+
         // Проверяем наличие пакетов в корзине
         $items = $cart->getProductItems();
 
         // TODO Вынести в настройки модуля
-        // Id пакетов - 874
-        $bagId = 874;
-
         /** 
          * @var \Catalog\Model\Orm\Product $bagItem
          */

@@ -68,6 +68,22 @@ class File extends ConfigObject
                     'list' => [['\Shop\Model\PaymentApi', 'staticSelectList']],
                     'description' => t('Способ оплаты по умолчанию для терминалов Vendista')
                 ]),
+            t('Добавление пакетов'),
+                'add_bags' => new Type\Integer(([
+                    'description' => 'Добавлять пакеты',
+                    'hint' => 'Автоматически добавлять указанные ниже пакеты, при их наличии на складе',
+                    'checkboxview' => [1, 0]
+                ])),
+                'extra_bags' => (new \Catalog\Model\OrmType\ProductDialog())
+                ->setDescription('Пакеты для автоматического добавления')
+                ->setDialogParams([
+                    'hide_group_checkbox' => true
+                ])
+                ->setRuntime(false)
+                // 'extra_bags' => new Type\Integer([
+                //     'list' => [['\Catalog\Model\Api', 'staticSelectList'], t('Не указано'), [0 => t('-Не выбрано-')]],
+                //     'description' => t('Пакеты для автоматического добавления')
+                // ]),
         ]);
     }
 
