@@ -2,8 +2,10 @@
 
 namespace pochtarts\Config;
 
+use Affiliate\Model\Orm\Affiliate;
 use RS\Orm\ConfigObject;
 use RS\Orm\Type;
+use RS\Config\Loader as ConfigLoader;
 
 /**
  * Класс конфигурации модуля
@@ -23,6 +25,10 @@ class File extends ConfigObject
             'payment_default' => new Type\Integer([
                 'list' => [['\Shop\Model\PaymentApi', 'staticSelectList']],
                 'description' => t('Способ оплаты по умолчанию')
+            ]),
+            'payment_ucassa' => new Type\Integer([
+                'list' => [['\Shop\Model\PaymentApi', 'staticSelectList']],
+                'description' => t('ЮКасса')
             ]),
 //            'user_default' => new Type\Integer([
 //                'description' => t('Покупатель по умолчанию'),
@@ -93,6 +99,69 @@ class File extends ConfigObject
 
         $result['login'] = $this['vendista_login'];
         $result['password'] = $this['vendista_password'];
+
+        return $result;
+    }
+
+    /**
+     * Получает данные по комиссии
+     * @param \Affiliate\Model\Orm\Affiliate $affiliate
+     * @return []
+     */
+    public function getCommissionData($cartData)
+    {
+
+        // Получаем текущий филиал
+        $affiliate = \Affiliate\Model\AffiliateApi::getCurrentAffiliate();
+
+        // Получаем настройки магазина
+        $config=ConfigLoader::byModule('pochtarts');
+
+        $ucassa_id          = $config->payment_ucassa;
+        $default_id         = $config->payment_default;
+        $vendista_id        = $config->payment_vendista;
+
+        $affiliateParams    = $affiliate->getValues();
+        $canPay             = (bool)$affiliateParams['can_payment'];
+
+        $paymentSystemId    = -1;
+
+        if($canPay){
+            if($affiliate->isVendistaPayment()){
+                $paymentSystemId = $vendista_id;
+            }else{
+                $paymentSystemId = $ucassa_id;
+            }
+        }else{
+            $paymentSystemId = $default_id;
+        }
+
+        // Получаем платёжную систему
+        $payment_entity     = new \Shop\Model\Orm\Payment();
+
+        /**
+         * @var \Shop\Model\Orm\Payment $paymentSystem
+         */
+        $paymentSystem      = \RS\Orm\Request::make()
+        ->from($payment_entity)
+        ->where(['id' => $paymentSystemId])
+        ->setReturnClass('\Shop\Model\Orm\Payment')
+        ->object();
+
+        $cartTotal          = (float)$cartData['total_base'];
+        $commission         = (float)$paymentSystem['commission'];
+        $commission_sum     = 0;
+        
+        if($commission > 0){
+            $commission_sum      = $cartTotal * ($commission / 100);
+            $cartTotal          += $commission_sum;
+        }
+        
+        $result = [
+            'percent'       => $commission,         // Процент комиссии
+            'sum'           => round($commission_sum),     // Сумма комиссии
+            'cart_total'    => round($cartTotal)           // Сумма корзины с учётом комиссии
+        ];
 
         return $result;
     }
